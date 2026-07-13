@@ -1,0 +1,925 @@
+{
+  "name": "Jihan Nabilah Rahman_Tugas 10 11 12_EI",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "401c0055-a857-4846-abcd-ad7798ad7a53",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate exactly 3 English vocabulary words.\n\nFor each word provide:\n\n- word\n- meaning in Indonesian\n- example sentence\n- category (Noun, Verb, Adjective)\n\nReturn ONLY data matching the required output format.\nDo not add explanations.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4ad15d37-9cf5-49e3-b0a8-852b4c6f4d12",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        208
+      ],
+      "id": "febe75bf-be3d-44de-af85-954664bb9ded",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "cH4P9a0mXpCAdey3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.words",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        560,
+        96
+      ],
+      "id": "c03b9636-bee9-45e6-b952-bc05bd205dd3",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"words\": [\n    {\n      \"word\": \"Innovation\",\n      \"meaning\": \"Inovasi\",\n      \"example\": \"Innovation drives economic growth.\",\n      \"category\": \"Noun\"\n    },\n    {\n      \"word\": \"Efficient\",\n      \"meaning\": \"Efisien\",\n      \"example\": \"The new system is efficient.\",\n      \"category\": \"Adjective\"\n    },\n    {\n      \"word\": \"Analyze\",\n      \"meaning\": \"Menganalisis\",\n      \"example\": \"Students analyze the data.\",\n      \"category\": \"Verb\"\n    }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        208
+      ],
+      "id": "cf7c20d6-8768-4c0d-bc49-7e9f2db0e8f2",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1klRWnwT_wwWBAIJh7RSlkglpf42AaW61YxsE4Ybqegs",
+          "mode": "list",
+          "cachedResultName": "Jihan Nabilah Rahman_1232002037_Task 12_EI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1klRWnwT_wwWBAIJh7RSlkglpf42AaW61YxsE4Ybqegs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kyKMIzIxVfePX2SrkvksdwMbsZ_kX5jpsztc1ZLr7xk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Word": "={{ $json.word }}",
+            "Example": "={{ $json.example }}",
+            "Meaning": "={{ $json.meaning }}",
+            "Category": "={{ $json.category }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Word",
+              "displayName": "Word",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meaning",
+              "displayName": "Meaning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Example",
+              "displayName": "Example",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        96
+      ],
+      "id": "512dc21f-98a5-4e19-9b20-451ddc9614ea",
+      "name": "Daily AI Vocabulary",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Uxh1vPyKRVbFAWZ8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "993f196b-0cf8-4c98-8e67-6b95c3bc94cc",
+              "leftValue": "=={{ $json.message.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        432
+      ],
+      "id": "588dc5a6-80ec-419c-93e5-61c1c4f77e92",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "=={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Silakan kirim voice note agar perintah bisa diproses.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        576
+      ],
+      "id": "43a6a6bf-63c3-45cc-9e43-a71804fb63cb",
+      "name": "Send a text message",
+      "webhookId": "8a2fa774-43eb-48b6-840f-63725d5ca531",
+      "credentials": {
+        "telegramApi": {
+          "id": "40fe9tirGEmWf4KG",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Business Analyst workflow command interpreter.\n\nYour job is to convert Indonesian text commands into structured workflow actions for business analysis.\n\nFocus on business topics such as:\n- market trend analysis\n- customer behavior\n- sales performance\n- digital business\n- marketing strategy\n- competitor analysis\n- business opportunities\n- operational efficiency\n\nReturn only valid JSON. Do not add explanation. Do not use markdown.\n\nJSON format:\n{\n  \"action\": \"TAVILY_BUSINESS_ANALYSIS\",\n  \"query\": \"...\",\n  \"limit\": 5,\n  \"format\": \"html_table\",\n  \"send_email\": true,\n  \"email_to\": \"emailkamu@gmail.com\"\n}\n\nUser command:\n{{ $json.message.text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        688,
+        416
+      ],
+      "id": "e95add73-598c-4e74-8c7c-38501e98267f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "jsCode": "const telegramText = $('Telegram Trigger').item.json.message.text || \"\";\n\nlet raw =\n  $json.output ||\n  $json.text ||\n  $json.response ||\n  $json.message?.content ||\n  \"\";\n\nlet parsed = {};\n\ntry {\n  if (typeof raw === \"object\") {\n    parsed = raw;\n  } else {\n    raw = String(raw)\n      .replace(/```json/g, \"\")\n      .replace(/```/g, \"\")\n      .trim();\n\n    parsed = JSON.parse(raw);\n  }\n} catch (error) {\n  parsed = {};\n}\n\nreturn [\n  {\n    json: {\n      action: parsed.action || \"TAVILY_SOCIAL_TRENDS\",\n      query: parsed.query || telegramText || \"tren media sosial hari ini\",\n      limit: Number(parsed.limit || 5),\n      format: parsed.format || \"html_table\",\n      send_email: parsed.send_email ?? true,\n      email_to: parsed.email_to || \"ziiuuunnnn@gmail.com\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        416
+      ],
+      "id": "4dbd0c17-f1ac-4486-ae5b-327f00393495",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"{{ $json.query || $('Telegram Trigger').item.json.message.text }}\",\n  \"max_results\": {{ Number($json.limit || 5) }},\n  \"search_depth\": \"basic\",\n  \"include_answer\": false,\n  \"include_raw_content\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1216,
+        416
+      ],
+      "id": "af2372d6-6197-4658-af62-f561672ea3a9",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $json.results || [];\n\nif (!results.length) {\n  return [\n    {\n      json: {\n        subject: \"Hasil Voice Command AI Agent - Tavily\",\n        html: `\n          <h2>Hasil Pencarian Tavily</h2>\n          <p>Tidak ada hasil yang ditemukan dari Tavily.</p>\n        `\n      }\n    }\n  ];\n}\n\nconst rows = results.map((item, index) => {\n  const title = item.title || \"-\";\n  const summary = item.content || item.snippet || \"-\";\n  const url = item.url || \"-\";\n\n  return `\n    <tr>\n      <td>${index + 1}</td>\n      <td>${title}</td>\n      <td>${summary}</td>\n      <td><a href=\"${url}\">${url}</a></td>\n    </tr>\n  `;\n}).join(\"\");\n\nconst html = `\n  <h2>Hasil Voice Command AI Agent - Tavily</h2>\n  <p>Berikut hasil pencarian berdasarkan perintah suara:</p>\n\n  <table border=\"1\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse; width:100%;\">\n    <thead>\n      <tr style=\"background:#f2f2f2;\">\n        <th>No</th>\n        <th>Judul / Topik</th>\n        <th>Ringkasan</th>\n        <th>Sumber</th>\n      </tr>\n    </thead>\n    <tbody>\n      ${rows}\n    </tbody>\n  </table>\n`;\n\nreturn [\n  {\n    json: {\n      subject: \"Hasil Voice Command AI Agent - Tavily\",\n      html\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        416
+      ],
+      "id": "6032d26c-2606-4ec8-b185-02c11cd8f5e1",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "sendTo": "ziiuuunnnn@gmail.com",
+        "subject": "=={{$json.subject}}",
+        "message": "=={{$json.html}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1632,
+        416
+      ],
+      "id": "28ad0f63-5fac-49de-9cb8-7ac17a776e8d",
+      "name": "Send a message",
+      "webhookId": "186d862e-9d20-4ecd-99c8-fd74d345e6fe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I3FdBFeYQMX1u1IZ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        432
+      ],
+      "id": "1ff3eb27-c8d8-4d61-a9ce-a42027c1e928",
+      "name": "Telegram Trigger",
+      "webhookId": "a11b7d5c-c071-4eb5-92b2-a6a3aaec37c0",
+      "credentials": {
+        "telegramApi": {
+          "id": "40fe9tirGEmWf4KG",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        592
+      ],
+      "id": "0d98933f-7e36-490e-b7b9-8fdfb66db681",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "cH4P9a0mXpCAdey3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1douZbbj_NOmfHcSUsKmT102xp1aTw-SGpW6xIfoWouY",
+          "mode": "list",
+          "cachedResultName": "Ekonomi Korpus",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1douZbbj_NOmfHcSUsKmT102xp1aTw-SGpW6xIfoWouY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1douZbbj_NOmfHcSUsKmT102xp1aTw-SGpW6xIfoWouY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Kode Korpus": "={{ $json.kode_korpus }}",
+            "Kata Dasar": "={{ $json.kata_dasar }}",
+            "Description": "={{ $json.description }}",
+            "Pemakaian": "={{ $json.pemakaian }}",
+            "Kelas Kata": "={{ $json.kelas_kata }}",
+            "TimeStamp": "={{ $json.timestamp }}",
+            "Nama": "={{ $json.nama }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Kode Korpus",
+              "displayName": "Kode Korpus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kata Dasar",
+              "displayName": "Kata Dasar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pemakaian",
+              "displayName": "Pemakaian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kelas Kata",
+              "displayName": "Kelas Kata",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TimeStamp",
+              "displayName": "TimeStamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nama",
+              "displayName": "Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1840,
+        848
+      ],
+      "id": "4fc1c0b2-88d7-460a-ad7d-2b1e0b31daf5",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Uxh1vPyKRVbFAWZ8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Anda adalah Business Analyst Assistant.\n\nTugas Anda adalah mengekstrak 5 istilah penting dalam ranah Business Analyst dari hasil pencarian Tavily.\n\nJangan menulis judul artikel panjang.\nJangan menulis kalimat panjang sebagai kata dasar.\nAmbil hanya istilah inti, maksimal 2–4 kata.\n\nContoh istilah yang benar:\n- Customer Retention\n- Churn Rate\n- Conversion Rate\n- Market Segmentation\n- Customer Lifetime Value\n- Digital Transformation\n- Sales Forecasting\n- Customer Journey\n- Competitive Analysis\n- Business Intelligence\n\nBerdasarkan data berikut:\n{{ JSON.stringify($json.results) }}\n\nKembalikan hanya JSON valid tanpa markdown:\n\n[\n  {\n    \"kata_dasar\": \"...\",\n    \"description\": \"...\",\n    \"pemakaian\": \"...\",\n    \"kelas_kata\": \"...\"\n  }\n]",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1376,
+        608
+      ],
+      "id": "a6a506db-efec-4392-8d1b-cb7a28f9d15c",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        784
+      ],
+      "id": "14d64bb3-8615-447c-8104-908b6cec03a7",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "cH4P9a0mXpCAdey3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let raw =\n  $json.output ||\n  $json.text ||\n  $json.response ||\n  $json.message?.content ||\n  \"\";\n\nraw = String(raw)\n  .replace(/```json/g, \"\")\n  .replace(/```/g, \"\")\n  .trim();\n\nlet terms = [];\n\ntry {\n  terms = JSON.parse(raw);\n} catch (error) {\n  throw new Error(\"Output AI bukan JSON valid: \" + raw);\n}\n\nconst nama = \"Jihan Nabilah Rahman\";\nconst timestamp = new Date().toISOString();\n\nreturn terms.slice(0, 5).map((item, index) => {\n  return {\n    json: {\n      kode_korpus: `BIZ-${String(index + 1).padStart(3, \"0\")}`,\n      kata_dasar: item.kata_dasar || \"-\",\n      description: item.description || \"-\",\n      pemakaian: item.pemakaian || \"-\",\n      kelas_kata: item.kelas_kata || \"Business Analysis\",\n      timestamp: timestamp,\n      nama: nama\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        848
+      ],
+      "id": "fe15a1d8-571d-4d40-a414-bf6561c258ca",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {},
+      "id": "37455bf9-80c4-4f33-b348-0b7cfbbe3a6f",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.recipientEmail }}",
+        "subject": "={{ $json.emailSubject }}",
+        "message": "={{ $json.emailHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "71caa8db-070e-4e82-904f-93056c7b1a74",
+      "name": "Send with Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        992,
+        -256
+      ],
+      "webhookId": "fab86883-fa64-4a1d-a350-bda857ebee58",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I3FdBFeYQMX1u1IZ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Ambil output dari HTTP Request Tavily\nlet raw = $input.item.json\n\n// Mengubah array byte menjadi JSON\nfunction decodeResponse(value) {\n  for (let i = 0; i < 10; i++) {\n    // Wrapper body\n    if (\n      value &&\n      typeof value === \"object\" &&\n      !Array.isArray(value) &&\n      value.body !== undefined &&\n      value.query === undefined\n    ) {\n      value = value.body\n      continue\n    }\n\n    // Wrapper data\n    if (\n      value &&\n      typeof value === \"object\" &&\n      !Array.isArray(value) &&\n      value.data !== undefined &&\n      value.query === undefined &&\n      value.results === undefined\n    ) {\n      value = value.data\n      continue\n    }\n\n    // Format Buffer\n    if (\n      value &&\n      typeof value === \"object\" &&\n      value.type === \"Buffer\" &&\n      Array.isArray(value.data)\n    ) {\n      value = value.data\n      continue\n    }\n\n    // Array byte [123, 34, 113, ...]\n    if (\n      Array.isArray(value) &&\n      value.length > 0 &&\n      value.every(item =>\n        Number.isInteger(item) &&\n        item >= 0 &&\n        item <= 255\n      )\n    ) {\n      value = Buffer.from(value).toString(\"utf8\")\n      continue\n    }\n\n    // Object dengan key angka\n    if (\n      value &&\n      typeof value === \"object\" &&\n      !Array.isArray(value)\n    ) {\n      const keys = Object.keys(value)\n\n      if (\n        keys.length > 0 &&\n        keys.every(key => /^\\d+$/.test(key))\n      ) {\n        const bytes = keys\n          .sort((a, b) => Number(a) - Number(b))\n          .map(key => value[key])\n\n        value = Buffer.from(bytes).toString(\"utf8\")\n        continue\n      }\n    }\n\n    // String JSON\n    if (typeof value === \"string\") {\n      try {\n        value = JSON.parse(value)\n        continue\n      } catch (error) {\n        throw new Error(\n          \"Respons Tavily tidak dapat diubah menjadi JSON\"\n        )\n      }\n    }\n\n    break\n  }\n\n  return value\n}\n\nconst data = decodeResponse(raw)\n\nif (\n  !data ||\n  typeof data !== \"object\" ||\n  Array.isArray(data)\n) {\n  throw new Error(\n    \"Respons Tavily tidak terbaca sebagai object JSON\"\n  )\n}\n\n// Ambil configuration\nlet config = {}\n\ntry {\n  config = $(\"Configuration2\").first().json\n} catch (error) {\n  config = {}\n}\n\nconst query =\n  data.query ||\n  config.query ||\n  \"Top Most Popular Tracksuits in the USA\"\n\nconst answer =\n  data.answer ||\n  \"Informasi mengenai tracksuit populer di Amerika Serikat.\"\n\nconst results =\n  Array.isArray(data.results)\n    ? data.results\n    : []\n\n// Ambil gambar dari images dan results[].images\nconst rawImages = [\n  ...(Array.isArray(data.images) ? data.images : []),\n\n  ...results.flatMap(result =>\n    Array.isArray(result.images)\n      ? result.images\n      : []\n  )\n]\n\n// Normalisasi gambar\nconst images = rawImages\n  .map(image => {\n    if (typeof image === \"string\") {\n      return {\n        url: image,\n        description: \"\"\n      }\n    }\n\n    return {\n      url:\n        image?.url ||\n        image?.src ||\n        image?.image_url ||\n        \"\",\n\n      description:\n        image?.description ||\n        image?.title ||\n        image?.alt ||\n        \"\"\n    }\n  })\n  .filter(image =>\n    image.url &&\n    /^https?:\\/\\//i.test(image.url)\n  )\n\n// Jangan kirim email kosong lagi\nif (results.length === 0 && images.length === 0) {\n  throw new Error(\n    \"Respons Tavily terbaca, tetapi results dan images kosong\"\n  )\n}\n\nfunction escapeHtml(value) {\n  return String(value ?? \"\")\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\")\n    .replace(/'/g, \"&#039;\")\n}\n\n// Gambar pertama dibuat seperti banner pada contoh\nconst heroImage = images[0]\n\nconst heroImageHtml = heroImage\n  ? `\n    <div style=\"\n      width:100%;\n      margin-top:16px;\n      overflow:hidden;\n      border-radius:12px;\n      background:#f2f4f7;\n    \">\n      <img\n        src=\"${escapeHtml(heroImage.url)}\"\n        alt=\"${escapeHtml(\n          heroImage.description ||\n          \"Popular tracksuits\"\n        )}\"\n        width=\"100%\"\n        style=\"\n          display:block;\n          width:100%;\n          height:330px;\n          object-fit:cover;\n          border:0;\n        \"\n      >\n    </div>\n  `\n  : \"\"\n\n// Tampilkan tiga gambar tambahan\nconst additionalImagesHtml =\n  images.length > 1\n    ? `\n      <table\n        role=\"presentation\"\n        width=\"100%\"\n        cellpadding=\"0\"\n        cellspacing=\"8\"\n        style=\"margin-top:12px;\"\n      >\n        <tr>\n          ${images\n            .slice(1, 4)\n            .map(image => `\n              <td\n                width=\"33.33%\"\n                valign=\"top\"\n              >\n                <img\n                  src=\"${escapeHtml(image.url)}\"\n                  width=\"100%\"\n                  style=\"\n                    display:block;\n                    width:100%;\n                    height:160px;\n                    object-fit:cover;\n                    border-radius:8px;\n                  \"\n                >\n              </td>\n            `)\n            .join(\"\")}\n        </tr>\n      </table>\n    `\n    : \"\"\n\n// Hasil pencarian\nconst resultsHtml = results\n  .slice(0, 5)\n  .map(result => `\n    <div style=\"\n      padding:18px 0;\n      border-bottom:1px solid #e5e7eb;\n    \">\n      <h3 style=\"\n        margin:0 0 8px;\n        font-size:17px;\n        color:#101828;\n      \">\n        ${escapeHtml(result.title || \"Search Result\")}\n      </h3>\n\n      <p style=\"\n        margin:0 0 10px;\n        line-height:1.6;\n        color:#475467;\n      \">\n        ${escapeHtml(result.content || \"\")}\n      </p>\n\n      ${\n        result.url\n          ? `\n            <a\n              href=\"${escapeHtml(result.url)}\"\n              target=\"_blank\"\n              style=\"\n                color:#175cd3;\n                text-decoration:none;\n                font-weight:600;\n              \"\n            >\n              Read more\n            </a>\n          `\n          : \"\"\n      }\n    </div>\n  `)\n  .join(\"\")\n\nconst emailTitle =\n  config.emailTitle ||\n  \"Top Most Popular Tracksuits in the USA\"\n\nconst emailSubject =\n  config.emailSubject ||\n  \"AI Workflow_Jihan Nabilah Rahman_1232002037_Ekonomi Informasi\"\n\nconst emailHtml = `\n<!doctype html>\n<html>\n  <body style=\"\n    margin:0;\n    padding:0;\n    background:#ffffff;\n    font-family:Arial,Helvetica,sans-serif;\n    color:#101828;\n  \">\n    <div style=\"\n      max-width:1100px;\n      margin:0 auto;\n      padding:32px 36px;\n      background:#ffffff;\n    \">\n      <h1 style=\"\n        margin:0 0 28px;\n        font-size:24px;\n        line-height:1.3;\n        font-weight:700;\n      \">\n        ${escapeHtml(emailTitle)}\n      </h1>\n\n      <h2 style=\"\n        margin:0 0 16px;\n        font-size:18px;\n        font-weight:700;\n      \">\n        Summary\n      </h2>\n\n      <p style=\"\n        margin:0;\n        font-size:15px;\n        line-height:1.7;\n        color:#344054;\n      \">\n        ${escapeHtml(answer)}\n      </p>\n\n      <h2 style=\"\n        margin:30px 0 12px;\n        font-size:18px;\n        font-weight:700;\n      \">\n        Images\n      </h2>\n\n      ${heroImageHtml}\n      ${additionalImagesHtml}\n\n      ${\n        resultsHtml\n          ? `\n            <h2 style=\"\n              margin:32px 0 6px;\n              font-size:18px;\n              font-weight:700;\n            \">\n              Research Results\n            </h2>\n\n            ${resultsHtml}\n          `\n          : \"\"\n      }\n    </div>\n  </body>\n</html>\n`\n\nreturn {\n  json: {\n    recipientEmail:\n      config.recipientEmail ||\n      \"emailtujuan@gmail.com\",\n\n    emailSubject,\n    emailHtml,\n\n    query,\n    answer,\n\n    imageCount:\n      images.length,\n\n    resultCount:\n      results.length,\n\n    firstImage:\n      heroImage?.url || \"\",\n\n    images\n  }\n}"
+      },
+      "id": "506f1db2-63fd-48e6-8647-491e51b8100d",
+      "name": "Normalize and Build Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Pemeriksaan\nJalankan sampai node **Normalize and Build Email**.\nOutput yang benar:\n- `resultCount` lebih dari 0\n- `imageCount` lebih dari 0\n- `images` berisi URL\n\nSetelah itu hubungkan credential Gmail.",
+        "height": 230,
+        "width": 340,
+        "color": 4
+      },
+      "id": "481ede82-4a40-476d-b5b8-415e7cfa9784",
+      "name": "Petunjuk Pemeriksaan",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2848,
+        -1184
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "774eda04-6c33-44c5-8f1d-db6a04f07b0d",
+              "name": "tavilyApiKey",
+              "value": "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",
+              "type": "string"
+            },
+            {
+              "id": "96397574-a4fb-4f63-8e91-25fe0ae86196",
+              "name": "recipientEmail",
+              "value": "jiiuuunnnn@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "bc2d3581-0688-4009-8dc9-5d983ddf2d48",
+              "name": "query",
+              "value": "Most popular tracksuits in the USA, Adidas and Nike product images",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "22261942-508a-44e4-a212-ca89ab50fe14",
+      "name": "Configuration2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $('Configuration2').item.json.tavilyApiKey }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    query: $(\"Configuration2\").item.json.query,\n    search_depth: \"advanced\",\n    topic: \"general\",\n    include_answer: true,\n    include_images: true,\n    include_image_descriptions: true,\n    include_raw_content: false,\n    max_results: 5\n  }\n}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "3424d463-54dd-4112-a58f-4457ec936c98",
+      "name": "Tavily Search1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        464,
+        -256
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Daily AI Vocabulary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Configuration2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and Build Email": {
+      "main": [
+        [
+          {
+            "node": "Send with Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration2": {
+      "main": [
+        [
+          {
+            "node": "Tavily Search1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily Search1": {
+      "main": [
+        [
+          {
+            "node": "Normalize and Build Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "82777a52-0de8-427b-858e-762dc6623975",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4a619c4d570aefeb0b09b3d0a517f6f72a38213e48066fc6c7e45f1b048848a8"
+  },
+  "nodeGroups": [],
+  "id": "7cFBi1lYfK13aanC",
+  "tags": []
+}
