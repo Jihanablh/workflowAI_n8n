@@ -256,13 +256,11 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer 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"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -597,12 +595,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "774eda04-6c33-44c5-8f1d-db6a04f07b0d",
-              "name": "tavilyApiKey",
-              "value": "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",
-              "type": "string"
-            },
-            {
               "id": "96397574-a4fb-4f63-8e91-25fe0ae86196",
               "name": "recipientEmail",
               "value": "jiiuuunnnn@gmail.com",
@@ -631,20 +623,14 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
-              "name": "Authorization",
-              "value": "={{ 'Bearer ' + $('Configuration2').item.json.tavilyApiKey }}"
-            },
-            {
               "name": "Content-Type",
               "value": "application/json"
-            },
-            {
-              "name": "Authorization",
-              "value": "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"
             }
           ]
         },
